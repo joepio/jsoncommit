@@ -1,15 +1,23 @@
 # JSONCommit Documentation
 
-`JSONCommit` is an event type designed to simplify the representation of changes to JSON resources. 
+`JSONCommit` is a proposed standard for storing & exchanging changes to JSON resources. 
 
-_Version: v0.1.0_ 
-_Status: very likely to change substantially in the next few months. Currently being tested in [ZaakChat](https://github.com/joepio/zaakchat)._
+- _Version: v0.1.0_ 
+- _Status: very likely to change substantially in the next few months. Currently being tested in [ZaakChat](https://github.com/joepio/zaakchat)._
 
 ## Why use JSONCommit
 
+- **Real-time sync**: many apps require instant updates when things update.
 - **Auditability**: have a complete history of who changed what.
-- **Versioning**: construct older versions of a resource.
-- **Real-time updates**: collaborative apps require fast updates. JSONCommit is a simple way to turn these updates into state changes.
+- **State sync**: for replicating one database to another one.
+- **Versioning**: construct older versions of a resource. Infinite undo/redo.
+- **Easy state management in front-ends**: Predictable and easily debuggable state management for apps that update when your data changes.
+
+## Design goals
+
+- **Easy to implement**. Creators of events should not have to rely on external libraries, or have any deep knowledge of state management. This prevents JSONCommit from being a true CRDT, but it also makes it more likely to be implemented by more developers.
+- **Built on proven standards**. We use existing specs like JSON, CloudEvents, HTTP, JSON Merge Patch, JSON Schema. We keep our own new ideas to an absolute minimum.
+- **Eat your dogfood**. This spec is implemented and powers an application: [ZaakChat](https://github.com/joepio/zaakchat).
 
 ## The Core Concept
 
